@@ -2,7 +2,7 @@
 
 **A Dexter Eco System project.** Dexter RiskGate is a Windows sandbox for testing what happens when an AI trading agent proposes an order. A local risk engine checks the proposal and records why it passed or was blocked.
 
-[Try the Windows demo](#build-and-launch-on-windows) · [Pick a starter task](docs/starter-issues/README.md) · [Contribute](CONTRIBUTING.md)
+[Watch the demo](#watch-the-demo) | [Try the Windows demo](#build-and-launch-on-windows) · [Pick a starter task](docs/starter-issues/README.md) · [Contribute](CONTRIBUTING.md)
 
 The Hermes agent, market data and execution are simulated. The risk engine and decision journal are implemented. You don't need an exchange account, API keys or real funds. The demo does not connect to Binance Demo or any live exchange.
 
@@ -10,6 +10,13 @@ The Hermes agent, market data and execution are simulated. The risk engine and d
 Hermes Simulator -> local RiskGate connector -> risk policy -> replay exchange
                                             -> decision journal
 ```
+
+## Watch the demo
+
+- [English demo (2:14)](https://youtu.be/4MYhoQ8I068)
+- [Russian demo (2:33)](https://youtu.be/W8Zo73sD3sc)
+
+Follow a simulated Hermes agent as it reads a BTCUSDT market snapshot and proposes an order. RiskGate holds the order for operator approval and records the reason in the decision journal. No real trades are placed.
 
 ## Build and launch on Windows
 
