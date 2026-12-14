@@ -1,0 +1,243 @@
+{
+  "asOfUtc": "2026-01-01T00:00:05Z",
+  "snapshots": [
+    {
+      "id": "fresh",
+      "symbol": "BTCUSDT",
+      "observedAtUtc": "2026-01-01T00:00:04Z",
+      "liquidityIntact": true,
+      "mark": 60000
+    },
+    {
+      "id": "wall-removed",
+      "symbol": "BTCUSDT",
+      "observedAtUtc": "2026-01-01T00:00:05Z",
+      "liquidityIntact": false,
+      "mark": 60000
+    },
+    {
+      "id": "stale",
+      "symbol": "BTCUSDT",
+      "observedAtUtc": "2025-12-31T23:59:50Z",
+      "liquidityIntact": true,
+      "mark": 60000
+    },
+    {
+      "id": "future",
+      "symbol": "BTCUSDT",
+      "observedAtUtc": "2026-01-01T00:00:06Z",
+      "liquidityIntact": true,
+      "mark": 60000
+    },
+    {
+      "id": "low",
+      "symbol": "BTCUSDT",
+      "observedAtUtc": "2026-01-01T00:00:03Z",
+      "liquidityIntact": true,
+      "mark": 59700
+    },
+    {
+      "id": "high",
+      "symbol": "BTCUSDT",
+      "observedAtUtc": "2026-01-01T00:00:03Z",
+      "liquidityIntact": true,
+      "mark": 60300
+    },
+    {
+      "id": "btcusdc-fresh",
+      "symbol": "BTCUSDC",
+      "observedAtUtc": "2026-01-01T00:00:04Z",
+      "liquidityIntact": true,
+      "mark": 59980
+    },
+    {
+      "id": "btcusdc-wall-removed",
+      "symbol": "BTCUSDC",
+      "observedAtUtc": "2026-01-01T00:00:05Z",
+      "liquidityIntact": false,
+      "mark": 59980
+    },
+    {
+      "id": "btcusdc-stale",
+      "symbol": "BTCUSDC",
+      "observedAtUtc": "2025-12-31T23:59:50Z",
+      "liquidityIntact": true,
+      "mark": 59980
+    },
+    {
+      "id": "btcusdc-future",
+      "symbol": "BTCUSDC",
+      "observedAtUtc": "2026-01-01T00:00:06Z",
+      "liquidityIntact": true,
+      "mark": 59980
+    },
+    {
+      "id": "bchusdt-fresh",
+      "symbol": "BCHUSDT",
+      "observedAtUtc": "2026-01-01T00:00:04Z",
+      "liquidityIntact": true,
+      "mark": 188.06
+    },
+    {
+      "id": "bchusdt-wall-removed",
+      "symbol": "BCHUSDT",
+      "observedAtUtc": "2026-01-01T00:00:05Z",
+      "liquidityIntact": false,
+      "mark": 188.06
+    },
+    {
+      "id": "bchusdt-stale",
+      "symbol": "BCHUSDT",
+      "observedAtUtc": "2025-12-31T23:59:50Z",
+      "liquidityIntact": true,
+      "mark": 188.06
+    },
+    {
+      "id": "bchusdt-future",
+      "symbol": "BCHUSDT",
+      "observedAtUtc": "2026-01-01T00:00:06Z",
+      "liquidityIntact": true,
+      "mark": 188.06
+    },
+    {
+      "id": "dogeusdt-fresh",
+      "symbol": "DOGEUSDT",
+      "observedAtUtc": "2026-01-01T00:00:04Z",
+      "liquidityIntact": true,
+      "mark": 0.04807
+    },
+    {
+      "id": "dogeusdt-wall-removed",
+      "symbol": "DOGEUSDT",
+      "observedAtUtc": "2026-01-01T00:00:05Z",
+      "liquidityIntact": false,
+      "mark": 0.04807
+    },
+    {
+      "id": "dogeusdt-stale",
+      "symbol": "DOGEUSDT",
+      "observedAtUtc": "2025-12-31T23:59:50Z",
+      "liquidityIntact": true,
+      "mark": 0.04807
+    },
+    {
+      "id": "dogeusdt-future",
+      "symbol": "DOGEUSDT",
+      "observedAtUtc": "2026-01-01T00:00:06Z",
+      "liquidityIntact": true,
+      "mark": 0.04807
+    },
+    {
+      "id": "ethusdt-fresh",
+      "symbol": "ETHUSDT",
+      "observedAtUtc": "2026-01-01T00:00:04Z",
+      "liquidityIntact": true,
+      "mark": 1479
+    },
+    {
+      "id": "ethusdt-wall-removed",
+      "symbol": "ETHUSDT",
+      "observedAtUtc": "2026-01-01T00:00:05Z",
+      "liquidityIntact": false,
+      "mark": 1479
+    },
+    {
+      "id": "ethusdt-stale",
+      "symbol": "ETHUSDT",
+      "observedAtUtc": "2025-12-31T23:59:50Z",
+      "liquidityIntact": true,
+      "mark": 1479
+    },
+    {
+      "id": "ethusdt-future",
+      "symbol": "ETHUSDT",
+      "observedAtUtc": "2026-01-01T00:00:06Z",
+      "liquidityIntact": true,
+      "mark": 1479
+    },
+    {
+      "id": "ethusdc-fresh",
+      "symbol": "ETHUSDC",
+      "observedAtUtc": "2026-01-01T00:00:04Z",
+      "liquidityIntact": true,
+      "mark": 1477.78
+    },
+    {
+      "id": "ethusdc-wall-removed",
+      "symbol": "ETHUSDC",
+      "observedAtUtc": "2026-01-01T00:00:05Z",
+      "liquidityIntact": false,
+      "mark": 1477.78
+    },
+    {
+      "id": "ethusdc-stale",
+      "symbol": "ETHUSDC",
+      "observedAtUtc": "2025-12-31T23:59:50Z",
+      "liquidityIntact": true,
+      "mark": 1477.78
+    },
+    {
+      "id": "ethusdc-future",
+      "symbol": "ETHUSDC",
+      "observedAtUtc": "2026-01-01T00:00:06Z",
+      "liquidityIntact": true,
+      "mark": 1477.78
+    },
+    {
+      "id": "bnbusdt-fresh",
+      "symbol": "BNBUSDT",
+      "observedAtUtc": "2026-01-01T00:00:04Z",
+      "liquidityIntact": true,
+      "mark": 451.54
+    },
+    {
+      "id": "bnbusdt-wall-removed",
+      "symbol": "BNBUSDT",
+      "observedAtUtc": "2026-01-01T00:00:05Z",
+      "liquidityIntact": false,
+      "mark": 451.54
+    },
+    {
+      "id": "bnbusdt-stale",
+      "symbol": "BNBUSDT",
+      "observedAtUtc": "2025-12-31T23:59:50Z",
+      "liquidityIntact": true,
+      "mark": 451.54
+    },
+    {
+      "id": "bnbusdt-future",
+      "symbol": "BNBUSDT",
+      "observedAtUtc": "2026-01-01T00:00:06Z",
+      "liquidityIntact": true,
+      "mark": 451.54
+    },
+    {
+      "id": "xrpusdt-fresh",
+      "symbol": "XRPUSDT",
+      "observedAtUtc": "2026-01-01T00:00:04Z",
+      "liquidityIntact": true,
+      "mark": 0.7906
+    },
+    {
+      "id": "xrpusdt-wall-removed",
+      "symbol": "XRPUSDT",
+      "observedAtUtc": "2026-01-01T00:00:05Z",
+      "liquidityIntact": false,
+      "mark": 0.7906
+    },
+    {
+      "id": "xrpusdt-stale",
+      "symbol": "XRPUSDT",
+      "observedAtUtc": "2025-12-31T23:59:50Z",
+      "liquidityIntact": true,
+      "mark": 0.7906
+    },
+    {
+      "id": "xrpusdt-future",
+      "symbol": "XRPUSDT",
+      "observedAtUtc": "2026-01-01T00:00:06Z",
+      "liquidityIntact": true,
+      "mark": 0.7906
+    }
+  ]
+}

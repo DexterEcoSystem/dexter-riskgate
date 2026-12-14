@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dexter RiskGate · Панель коннектора</title><link rel="stylesheet" href="/dashboard.css?v=011"><script defer src="/dashboard.js?v=015"></script></head>
+<body><header class="top"><div class="wrap top-inner"><a class="brand" href="/" aria-label="Dexter RiskGate, главная"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.8 20 6v5.2c0 4.4-3.1 7.9-8 10-4.9-2.1-8-5.6-8-10V6l8-3.2Z"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg></span>Dexter <b>RiskGate</b></a><span class="status" id="status" role="status"><i></i>Проверяю соединение</span></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow">ПАНЕЛЬ КОННЕКТОРА</p><h1>Контроль риска</h1><p class="intro">Проверяй, почему заявка прошла или была остановлена до отправки.</p></div><div class="mode"><span>РЕЖИМ</span><strong>Симуляция</strong><small>Без реальной биржи</small></div></section>
+<section class="metrics" aria-label="Сводка решений">
+  <article><span>Всего решений</span><strong id="total">—</strong><small>Уникальные заявки в журнале</small></article>
+  <article><span>Пропущено</span><strong class="mint" id="passed">—</strong><small>Переданы симулятору</small></article>
+  <article><span>Заблокировано</span><strong class="rose" id="rejected">—</strong><small>Не дошли до симулятора</small></article>
+</section>
+<div class="grid">
+<section class="panel scenarios"><div class="section"><p class="eyebrow">ПРОВЕРКА В СИМУЛЯЦИИ</p><h2>Тестовые заявки</h2><p>Каждый запуск добавляет одно решение в журнал.</p></div>
+<div class="buttons">
+<button type="button" data-scenario="fresh"><span><b>Свежий снимок</b><small>Плотность на месте</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+<button type="button" data-scenario="wall-removed"><span><b>Плотность исчезла</b><small>Проверка блокировки</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+<button type="button" data-scenario="stale"><span><b>Устаревший снимок</b><small>Проверка давности данных</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+</div><p class="feedback" id="run-result" role="status" aria-live="polite">Выбери сценарий, чтобы увидеть результат.</p></section>
+<section class="panel audit"><div class="section audit-head"><div><p class="eyebrow">АУДИТ</p><h2>Последние решения</h2></div><button class="outline" id="reload" type="button">Обновить</button></div>
+<div class="filters" role="group" aria-label="Фильтр решений"><button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="pass" aria-pressed="false">Пропущено</button><button type="button" data-filter="reject" aria-pressed="false">Заблокировано</button></div>
+<div class="table-area"><table><thead><tr><th scope="col">Время</th><th scope="col">Снимок и инструмент</th><th scope="col">Решение</th><th scope="col"><span class="sr">Детали</span></th></tr></thead><tbody id="rows"></tbody></table><p class="empty" id="empty">Читаю журнал…</p></div>
+<div class="footnote"><span id="count">До 50 последних решений</span><span id="updated"></span></div></section>
+</div>
+<footer><span>Только на этом компьютере</span><span id="policy">Правила: —</span></footer>
+</main>
+<dialog id="details" aria-labelledby="detail-title"><div class="dialog-head"><div><p class="eyebrow">АУДИТ ЗАЯВКИ</p><h2 id="detail-title">Детали решения</h2></div><form method="dialog"><button type="submit" class="outline">Закрыть</button></form></div><dl id="detail-fields"></dl></dialog>
+</body></html>

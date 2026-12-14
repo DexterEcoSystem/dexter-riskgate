@@ -1,0 +1,12 @@
+{
+  "maxNotional": 500,
+  "maxStopDistanceRisk": 5,
+  "maxSnapshotAgeSeconds": 3,
+  "requireLiquidity": true,
+  "advanced": {
+    "enabled": true,
+    "requireStop": true,
+    "symbols": "BTCUSDT",
+    "requireEntryApproval": true
+  }
+}

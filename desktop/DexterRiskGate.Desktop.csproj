@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>DexterRiskGate.Desktop</AssemblyName>
+    <Version>0.1.12</Version>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="..\shared\RiskPolicyFile.cs" Link="RiskPolicyFile.cs" /><Compile Include="..\shared\AdvancedRisk.cs" Link="AdvancedRisk.cs" /></ItemGroup>
+</Project>

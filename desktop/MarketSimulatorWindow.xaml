@@ -1,0 +1,90 @@
+<local:GateWindow x:Class="DexterRiskGate.Desktop.MarketSimulatorWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:local="clr-namespace:DexterRiskGate.Desktop"
+ Title="Market Simulator | Dexter RiskGate" Width="1270" Height="860" MinWidth="970" MinHeight="675" WindowStartupLocation="CenterOwner"
+ FontFamily="Segoe UI" FontSize="13" Foreground="{DynamicResource UiInk}" Background="{DynamicResource UiCanvas}" UseLayoutRounding="True">
+ <local:GateWindow.Resources>
+  
+  
+  
+  
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource UiInk}"/></Style>
+  <Style x:Key="MutedText" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource UiSubtle}"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style x:Key="Panel" TargetType="Border"><Setter Property="Background" Value="{DynamicResource UiSurface}"/><Setter Property="CornerRadius" Value="5"/><Setter Property="Padding" Value="12,9"/></Style>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="{DynamicResource UiInk}"/><Setter Property="Background" Value="{DynamicResource UiButton}"/><Setter Property="Padding" Value="10,6"/><Setter Property="Margin" Value="0,0,6,0"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="ButtonShell" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="5" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonShell" Property="BorderBrush" Value="{DynamicResource UiGold}"/></Trigger>
+    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ButtonShell" Property="BorderBrush" Value="{DynamicResource UiGold}"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonShell" Property="Opacity" Value="0.48"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </local:GateWindow.Resources>
+ <Grid Margin="8">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="28"/></Grid.RowDefinitions>
+  <Border Style="{StaticResource Panel}" Margin="0,0,0,5">
+   <DockPanel LastChildFill="True">
+    <TextBlock DockPanel.Dock="Right" Text="SYNTHETIC DATA · NO BINANCE CONNECTION" Foreground="{DynamicResource UiGold}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    <StackPanel Orientation="Horizontal"><TextBlock Text="DEXTER" Foreground="{DynamicResource UiGold}" FontWeight="Bold" FontSize="19"/><TextBlock Text="Market Demo" FontSize="18" FontWeight="SemiBold" Margin="9,0,0,0"/></StackPanel>
+   </DockPanel>
+  </Border>
+  <StackPanel Grid.Row="1" Margin="0,0,0,5">
+   <Border Style="{StaticResource Panel}" Margin="0,0,0,5"><WrapPanel x:Name="TickerBar" AutomationProperties.Name="Test futures contracts"/></Border>
+   <Border Style="{StaticResource Panel}">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Left" Width="155" Margin="0,0,10,0">
+      <ComboBox x:Name="Markets" SelectionChanged="Market_Changed" FontWeight="Bold" FontSize="16" AutomationProperties.Name="Futures contract"/>
+      <TextBlock x:Name="LastText" Text="—" FontSize="23" FontWeight="Bold" Margin="1,2,0,0"/>
+     </StackPanel>
+     <WrapPanel x:Name="MetricBar" VerticalAlignment="Center"/>
+    </DockPanel>
+   </Border>
+  </StackPanel>
+  <Grid Grid.Row="2" Margin="0,0,0,5">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="6"/><ColumnDefinition Width="355"/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource Panel}">
+    <DockPanel>
+     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+       <Button x:Name="ChartDay" Tag="24" Content="24 candles" Click="Range_Click"/>
+       <Button x:Name="ChartTwo" Tag="48" Content="48 candles" Click="Range_Click"/>
+       <Button x:Name="ChartAll" Tag="96" Content="96 candles" Click="Range_Click"/>
+      </StackPanel>
+      <StackPanel><TextBlock Text="Chart · 1H" FontSize="16" FontWeight="Bold"/>
+       <TextBlock x:Name="ChartInfo" Style="{StaticResource MutedText}" Text="OHLC and volume · replay"/></StackPanel>
+     </DockPanel>
+     <local:MarketChart x:Name="Chart" AutomationProperties.Name="Candlestick and volume chart"/>
+    </DockPanel>
+   </Border>
+   <Grid Grid.Column="2">
+    <Grid.RowDefinitions><RowDefinition Height="3*"/><RowDefinition Height="5"/><RowDefinition Height="2*"/></Grid.RowDefinitions>
+    <Border Style="{StaticResource Panel}">
+     <DockPanel>
+      <StackPanel DockPanel.Dock="Top"><TextBlock Text="Order Book" FontSize="16" FontWeight="Bold"/>
+       <TextBlock x:Name="SpreadText" Style="{StaticResource MutedText}" Text="Spread —" Margin="0,2,0,3"/>
+       <UniformGrid Columns="3"><TextBlock Text="Price" Style="{StaticResource MutedText}"/><TextBlock Text="Volume" Style="{StaticResource MutedText}" TextAlignment="Right"/><TextBlock Text="Total" Style="{StaticResource MutedText}" TextAlignment="Right"/></UniformGrid></StackPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="DepthRows"/></ScrollViewer>
+     </DockPanel>
+    </Border>
+    <Border Grid.Row="2" Style="{StaticResource Panel}">
+     <DockPanel><StackPanel DockPanel.Dock="Top"><TextBlock Text="Trades" FontSize="16" FontWeight="Bold"/>
+      <UniformGrid Columns="3" Margin="0,4,0,2"><TextBlock Text="Price" Style="{StaticResource MutedText}"/><TextBlock Text="Volume" Style="{StaticResource MutedText}" TextAlignment="Right"/><TextBlock Text="UTC" Style="{StaticResource MutedText}" TextAlignment="Right"/></UniformGrid></StackPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="TradeRows"/></ScrollViewer>
+     </DockPanel>
+    </Border>
+   </Grid>
+  </Grid>
+  <Border Grid.Row="3" Style="{StaticResource Panel}" Margin="0,0,0,4">
+   <DockPanel>
+    <Button x:Name="ApplyButton" DockPanel.Dock="Right" Content="Use in Hermes" Click="Apply_Click" IsEnabled="False" Background="{DynamicResource UiGoldSurface}"/>
+    <Button DockPanel.Dock="Right" Content="Refresh" Click="Reload_Click"/>
+    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal"><TextBlock Text="Replay snapshot" Margin="0,0,10,0" VerticalAlignment="Center"/>
+     <ComboBox x:Name="Cases" MinWidth="150" SelectionChanged="Case_Changed" AutomationProperties.Name="Replay scenario"/></StackPanel>
+    <TextBlock x:Name="ActiveText" Text="Active Hermes snapshot: —" VerticalAlignment="Center" Margin="12,0" Style="{StaticResource MutedText}" TextWrapping="Wrap"/>
+   </DockPanel>
+  </Border>
+  <DockPanel Grid.Row="4" Margin="4,0"><TextBlock DockPanel.Dock="Right" Text="USDⓈ-M · replay" Foreground="{DynamicResource UiGold}" VerticalAlignment="Center"/>
+   <TextBlock x:Name="StatusText" Text="Loading market…" Style="{StaticResource MutedText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+  </DockPanel>
+ </Grid>
+</local:GateWindow>

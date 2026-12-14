@@ -1,0 +1,46 @@
+<local:GateWindow xmlns:local="clr-namespace:DexterRiskGate.Desktop" x:Class="DexterRiskGate.Desktop.RiskSettingsWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Risk Settings | Dexter RiskGate" Width="610" Height="745"
+ ResizeMode="CanResize" MinWidth="490" MinHeight="460" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+ FontFamily="Segoe UI" Background="{DynamicResource UiCanvas}" Foreground="{DynamicResource UiInk}">
+ <local:GateWindow.Resources>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource UiInk}"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style TargetType="Label"><Setter Property="Foreground" Value="{DynamicResource UiInk}"/><Setter Property="Padding" Value="0"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style TargetType="TextBox"><Setter Property="Padding" Value="9,6"/><Setter Property="Background" Value="{DynamicResource UiField}"/><Setter Property="Foreground" Value="{DynamicResource UiInk}"/><Setter Property="BorderBrush" Value="{DynamicResource UiBorder}"/><Setter Property="CaretBrush" Value="{DynamicResource UiInk}"/><Setter Property="MaxLength" Value="24"/><Setter Property="FontSize" Value="16"/></Style>
+  <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Padding" Value="14,7"/><Setter Property="Margin" Value="6,0,0,0"/></Style>
+ </local:GateWindow.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24">
+  <TextBlock Text="SETTINGS · SIMULATION" Foreground="{DynamicResource UiAccent}" FontSize="12" FontWeight="Bold"/>
+  <TextBlock Text="Limits and checks" FontSize="28" FontWeight="Bold" Margin="0,4,0,5"/>
+  <TextBlock Text="Changes apply to new orders without a restart. Past decisions are unchanged." Foreground="{DynamicResource UiSubtle}" Margin="0,0,0,17"/>
+  <Label Content="Maximum order notional" Target="{Binding ElementName=NotionalBox}"/>
+  <TextBox Name="NotionalBox" AutomationProperties.Name="Maximum order notional" Margin="0,5,0,12"/>
+  <Label Content="Maximum risk to stop" Target="{Binding ElementName=RiskBox}"/>
+  <TextBox Name="RiskBox" AutomationProperties.Name="Maximum risk to stop" Margin="0,5,0,12"/>
+  <TextBlock Text="Risk per trade as a percentage of equity" FontWeight="Bold" Foreground="{DynamicResource UiAccent}" Margin="0,0,0,3"/>
+  <TextBlock Text="Optional. Leave both fields blank to use only the cash limit above." Foreground="{DynamicResource UiSubtle}" Margin="0,0,0,7"/>
+  <Grid Margin="0,0,0,12">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <StackPanel>
+    <Label Content="Simulated equity" Target="{Binding ElementName=EquityBox}"/>
+    <TextBox Name="EquityBox" AutomationProperties.Name="Simulated equity" Margin="0,5,0,0"/>
+   </StackPanel>
+   <StackPanel Grid.Column="2">
+    <Label Content="Risk per trade, %" Target="{Binding ElementName=PercentBox}"/>
+    <TextBox Name="PercentBox" AutomationProperties.Name="Risk per trade, %" Margin="0,5,0,0"/>
+   </StackPanel>
+  </Grid>
+  <Label Content="Maximum snapshot age, seconds" Target="{Binding ElementName=AgeBox}"/>
+  <TextBox Name="AgeBox" AutomationProperties.Name="Maximum snapshot age" Margin="0,5,0,14"/>
+  <CheckBox Name="LiquidityBox" Content="Require a confirmed liquidity wall" Foreground="{DynamicResource UiInk}" Margin="0,0,0,4"/>
+  <TextBlock Text="When enabled, a missing or unconfirmed liquidity wall blocks the order." Foreground="{DynamicResource UiSubtle}" Margin="18,0,0,10"/>
+  <Button Content="Position and session rules…" Name="AdvancedButton" Click="Advanced_Click" HorizontalAlignment="Left" Margin="0,4,0,8"/>
+  <TextBlock Name="IssueText" Foreground="{DynamicResource UiDanger}" MinHeight="22" Margin="0,0,0,9"/>
+  <DockPanel LastChildFill="False">
+   <Button DockPanel.Dock="Left" Content="Restore defaults" Click="Defaults_Click" Margin="0"/>
+   <Button DockPanel.Dock="Right" Content="Save" IsDefault="True" Click="Save_Click"/>
+   <Button DockPanel.Dock="Right" Content="Cancel" IsCancel="True"/>
+  </DockPanel>
+ </StackPanel></ScrollViewer>
+</local:GateWindow>
